@@ -5,6 +5,8 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/svg+xml" href="<?= asset("favicon.svg") ?>" />
+        <link rel="icon" type="image/png" sizes="48x48" href="<?= asset("favicon-48.png") ?>" />
+        <link rel="apple-touch-icon" href="<?= asset("apple-touch-icon.png") ?>" />
         <link rel="canonical" href="<?= e(app_url("/eu")) ?>" />
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu")) ?>" />
@@ -183,14 +185,30 @@
                                     <p class="artLordBurger__precio"><?= e($hamburguesa["precio"]) ?> <small>€</small></p>
                                 </div>
                                 <p class="artLordBurger__descripcion"><?= e($hamburguesa["descripcion"]) ?></p>
-                                <a
-                                    class="lordEnlace"
-                                    href="<?= url("/eu/hanburgesak") ?>#hamburguesa-<?= e($hamburguesa["slug"]) ?>"
-                                    title="<?= e($hamburguesa["nombre"]) ?> hanburgesaren osagaiak ikusi"
-                                >
-                                    <span class="lordOculto"><?= e($hamburguesa["nombre"]) ?>: </span>Errezeta ezagutu
-                                    <span class="lordFlecha" aria-hidden="true"></span>
-                                </a>
+                                <div class="artLordBurger__acciones">
+                                    <button
+                                        class="lordBotinAnadir"
+                                        type="button"
+                                        data-lord-botin-anadir
+                                        data-id="<?= e($hamburguesa["slug"]) ?>"
+                                        data-nombre="<?= e($hamburguesa["nombre"]) ?>"
+                                        data-precio="<?= e(str_replace(",", ".", $hamburguesa["precio"])) ?>"
+                                        data-imagen="<?= asset($hamburguesa["imagen"]) ?>"
+                                        data-txt-anadido="Harrapakinean!"
+                                        data-txt-anunciado="{nombre} harrapakinera gehitu da"
+                                    >
+                                        <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
+                                        <span data-lord-botin-texto>Harrapakinera gehitu</span><span class="lordOculto">: <?= e($hamburguesa["nombre"]) ?></span>
+                                    </button>
+                                    <a
+                                        class="lordEnlace"
+                                        href="<?= url("/eu/hanburgesak") ?>#hamburguesa-<?= e($hamburguesa["slug"]) ?>"
+                                        title="<?= e($hamburguesa["nombre"]) ?> hanburgesaren osagaiak ikusi"
+                                    >
+                                        <span class="lordOculto"><?= e($hamburguesa["nombre"]) ?>: </span>Errezeta ezagutu
+                                        <span class="lordFlecha" aria-hidden="true"></span>
+                                    </a>
+                                </div>
                             </div>
                         </article>
                     <?php endforeach; ?>

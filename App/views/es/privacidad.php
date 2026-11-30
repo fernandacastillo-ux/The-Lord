@@ -4,6 +4,8 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/svg+xml" href="<?= asset("favicon.svg") ?>" />
+        <link rel="icon" type="image/png" sizes="48x48" href="<?= asset("favicon-48.png") ?>" />
+        <link rel="apple-touch-icon" href="<?= asset("apple-touch-icon.png") ?>" />
         <link rel="canonical" href="<?= e(app_url("/es/politica-privacidad")) ?>" />
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es/politica-privacidad")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu/pribatutasun-politika")) ?>" />

@@ -1,0 +1,416 @@
+@use "config" as c;
+
+// Botín (carrito) de THE LORD.
+// - .lordBotinAnadir: botón de cada hamburguesa, con esquinas talladas como una placa de hierro.
+// - .lordBotin: panel lateral (<dialog>) con la lista, el total y las acciones.
+// El botón del nav que lo abre forma parte de navLord (.navLord__botin).
+
+// Esquinas recortadas en diagonal: evocan una placa forjada o la hoja de un hacha.
+$corte: 9px;
+$placa: polygon(
+    $corte 0,
+    100% 0,
+    100% calc(100% - #{$corte}),
+    calc(100% - #{$corte}) 100%,
+    0 100%,
+    0 $corte
+);
+
+// Rombo rúnico con una cruz: "sumar al botín".
+$runaSumar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10 1.5 18.5 10 10 18.5 1.5 10 10 1.5Z' stroke='black' stroke-width='1.6'/%3E%3Cpath d='M10 6v8M6 10h8' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+$runaHecho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10 1.5 18.5 10 10 18.5 1.5 10 10 1.5Z' stroke='black' stroke-width='1.6'/%3E%3Cpath d='m6.5 10 2.4 2.4 4.6-4.8' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+$aspa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5 5 10 10M15 5 5 15' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+
+// Como navLord, neutraliza los estilos de etiqueta de _config.scss también fuera de .lord (showroom).
+:where(.lordBotin) :is(h2, p, span, strong, a, li),
+:where(.lordBotinAnadir) span {
+    width: auto;
+    color: inherit;
+    font-family: inherit;
+    font-size: inherit;
+    text-align: inherit;
+}
+
+:where(.lordBotin) ul {
+    list-style: none;
+}
+
+:where(.lordBotin) button {
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.lordBotinAnadir {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    border: 0;
+    padding: 13px 20px 13px 16px;
+    background: c.$lordTinta;
+    color: c.$lordOro;
+    font-family: c.$lordFuenteTextos;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    clip-path: $placa;
+    cursor: pointer;
+    transition:
+        background 180ms ease,
+        color 180ms ease,
+        transform 180ms ease;
+
+    // Filo dorado interior que sigue el recorte de la placa.
+    &::before {
+        position: absolute;
+        inset: 3px;
+        border: 1px solid rgba(216, 166, 48, 0.35);
+        clip-path: $placa;
+        content: "";
+        pointer-events: none;
+    }
+
+    &__runa {
+        display: inline-block;
+        width: 17px;
+        height: 17px;
+        flex-shrink: 0;
+        background: currentColor;
+        mask: $runaSumar center / contain no-repeat;
+        transition: transform 260ms cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+
+    &:hover {
+        background: c.$lordOxido;
+        color: c.$lordHueso;
+        transform: translateY(-2px);
+    }
+
+    &:hover &__runa {
+        transform: rotate(90deg);
+    }
+
+    &:active {
+        transform: translateY(0) scale(0.97);
+    }
+
+    &:focus-visible {
+        outline: 2px solid c.$lordOxido;
+        outline-offset: 3px;
+    }
+
+    &.is-anadido {
+        background: c.$lordOro;
+        color: c.$lordTinta;
+
+        &::before {
+            border-color: rgba(11, 11, 10, 0.35);
+        }
+    }
+
+    &.is-anadido &__runa {
+        mask-image: $runaHecho;
+        transform: none;
+    }
+}
+
+// Con el panel abierto la página no se desplaza por detrás.
+body.lordBotin-abierto {
+    overflow: hidden;
+}
+
+.lordBotin {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(440px, 100%);
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    border: 0;
+    border-left: 1px solid rgba(216, 166, 48, 0.35);
+    padding: 0;
+    background:
+        radial-gradient(circle at 100% 0, rgba(216, 166, 48, 0.08), transparent 45%),
+        c.$lordCarbon;
+    color: c.$lordHueso;
+    font-family: c.$lordFuenteTextos;
+    box-shadow: -30px 0 80px rgba(0, 0, 0, 0.5);
+
+    &[open] {
+        animation: lordBotinEntrar 320ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+
+    &::backdrop {
+        background: rgba(5, 5, 4, 0.66);
+        backdrop-filter: blur(3px);
+    }
+
+    // Todo el contenido vive en la caja: un clic fuera de ella (sobre el dialog) cierra.
+    &__caja {
+        display: flex;
+        min-height: 100%;
+        flex-direction: column;
+        gap: 26px;
+        padding: 26px 22px calc(26px + env(safe-area-inset-bottom, 0px));
+
+        @media only screen and (min-width: c.$lordMovil) {
+            padding: 34px 32px;
+        }
+    }
+
+    &__cabecera {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border-bottom: 1px solid c.$lordLinea;
+        padding-bottom: 22px;
+    }
+
+    &__runa {
+        width: 34px;
+    }
+
+    &__antetitulo {
+        color: c.$lordOro;
+        font-family: c.$lordFuenteTitulos;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+    }
+
+    &__titulo {
+        margin-top: 4px;
+        font-family: c.$lordFuenteTitulos;
+        font-size: 30px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+    }
+
+    &__cerrar {
+        display: grid;
+        width: 40px;
+        height: 40px;
+        margin-left: auto;
+        place-items: center;
+        border: 1px solid rgba(240, 234, 220, 0.25);
+        transition:
+            border-color 180ms ease,
+            color 180ms ease;
+
+        &::before {
+            width: 18px;
+            height: 18px;
+            background: currentColor;
+            content: "";
+            mask: $aspa center / contain no-repeat;
+        }
+
+        &:hover {
+            border-color: c.$lordOro;
+            color: c.$lordOro;
+        }
+    }
+
+    &__vacio {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+        color: c.$lordApagado;
+        line-height: 1.65;
+
+        .lordEnlace {
+            color: c.$lordOro;
+        }
+    }
+
+    &__lista {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    // Cada fila: foto | nombre y precio | aspa, y debajo cantidad y subtotal.
+    &__item {
+        position: relative;
+        display: grid;
+        grid-template-columns: 70px 1fr auto;
+        grid-template-areas:
+            "foto datos retirar"
+            "foto cantidad subtotal";
+        align-items: center;
+        gap: 8px 14px;
+        border: 1px solid c.$lordLinea;
+        padding: 12px;
+        background: rgba(240, 234, 220, 0.025);
+    }
+
+    &__foto {
+        grid-area: foto;
+        width: 70px;
+        height: auto;
+        aspect-ratio: 5 / 4;
+        object-fit: cover;
+        object-position: center;
+        filter: saturate(0.85);
+    }
+
+    &__datos {
+        grid-area: datos;
+        min-width: 0;
+    }
+
+    &__nombre {
+        font-family: c.$lordFuenteTitulos;
+        font-size: 16px;
+        font-weight: 800;
+        line-height: 1.1;
+    }
+
+    &__unidad {
+        margin-top: 4px;
+        color: c.$lordApagado;
+        font-size: 11px;
+    }
+
+    &__cantidad {
+        display: inline-flex;
+        grid-area: cantidad;
+        justify-self: start;
+        align-items: center;
+        border: 1px solid rgba(216, 166, 48, 0.4);
+    }
+
+    &__paso {
+        width: 30px;
+        height: 30px;
+        color: c.$lordOro;
+        font-size: 16px;
+        line-height: 1;
+        transition:
+            background 180ms ease,
+            color 180ms ease;
+
+        &:hover {
+            background: c.$lordOro;
+            color: c.$lordTinta;
+        }
+    }
+
+    &__numero {
+        min-width: 28px;
+        font-family: c.$lordFuenteTitulos;
+        font-size: 14px;
+        font-weight: 700;
+        text-align: center;
+    }
+
+    &__subtotal {
+        grid-area: subtotal;
+        justify-self: end;
+        color: c.$lordOro;
+        font-family: c.$lordFuenteTitulos;
+        font-size: 16px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    &__retirar {
+        display: grid;
+        grid-area: retirar;
+        justify-self: end;
+        width: 28px;
+        height: 28px;
+        place-items: center;
+        color: c.$lordApagado;
+        transition: color 180ms ease;
+
+        &::before {
+            width: 14px;
+            height: 14px;
+            background: currentColor;
+            content: "";
+            mask: $aspa center / contain no-repeat;
+        }
+
+        &:hover {
+            color: #e0644a;
+        }
+    }
+
+    &__pie {
+        display: flex;
+        margin-top: auto;
+        flex-direction: column;
+        gap: 14px;
+        border-top: 1px solid c.$lordLinea;
+        padding-top: 22px;
+    }
+
+    &__total {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 6px;
+
+        span {
+            color: c.$lordApagado;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+        }
+
+        strong {
+            color: c.$lordOro;
+            font-family: c.$lordFuenteTitulos;
+            font-size: 30px;
+            font-weight: 900;
+        }
+    }
+
+    &__pedir {
+        width: 100%;
+        clip-path: $placa;
+    }
+
+    &__vaciar {
+        align-self: center;
+        padding: 6px;
+        color: c.$lordApagado;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        text-transform: uppercase;
+
+        &:hover {
+            color: c.$lordHueso;
+        }
+    }
+
+    [hidden] {
+        display: none !important;
+    }
+}
+
+@keyframes lordBotinEntrar {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}

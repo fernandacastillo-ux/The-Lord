@@ -11,6 +11,20 @@
     </a>
 
     <button
+        class="navLord__botin"
+        type="button"
+        aria-controls="lordBotin-es"
+        aria-haspopup="dialog"
+        aria-label="Abrir el botín"
+        data-lord-botin-abrir
+        data-label-vacio="Abrir el botín"
+        data-label-lleno="Abrir el botín: {n} en el pedido"
+    >
+        <span class="navLord__cofre" aria-hidden="true"></span>
+        <span class="navLord__contador" aria-hidden="true" data-lord-botin-contador hidden>0</span>
+    </button>
+
+    <button
         class="navLord__toggle"
         type="button"
         aria-controls="navLord-menu-es"
@@ -48,3 +62,5 @@
         </div>
     </nav>
 </div>
+
+<?php require app_path("includes/es/botin.php"); ?>

@@ -5,6 +5,8 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/svg+xml" href="<?= asset("favicon.svg") ?>" />
+        <link rel="icon" type="image/png" sizes="48x48" href="<?= asset("favicon-48.png") ?>" />
+        <link rel="apple-touch-icon" href="<?= asset("apple-touch-icon.png") ?>" />
         <link rel="canonical" href="<?= e(app_url("/es/hamburguesas")) ?>" />
         <link rel="alternate" hreflang="es" href="<?= e(app_url("/es/hamburguesas")) ?>" />
         <link rel="alternate" hreflang="eu" href="<?= e(app_url("/eu/hanburgesak")) ?>" />
@@ -170,6 +172,22 @@
                                         <li><?= e($ingrediente) ?></li>
                                     <?php endforeach; ?>
                                 </ul>
+                                <div class="artLordBurger__acciones">
+                                    <button
+                                        class="lordBotinAnadir"
+                                        type="button"
+                                        data-lord-botin-anadir
+                                        data-id="<?= e($hamburguesa["slug"]) ?>"
+                                        data-nombre="<?= e($hamburguesa["nombre"]) ?>"
+                                        data-precio="<?= e(str_replace(",", ".", $hamburguesa["precio"])) ?>"
+                                        data-imagen="<?= asset($hamburguesa["imagen"]) ?>"
+                                        data-txt-anadido="¡Al botín!"
+                                        data-txt-anunciado="{nombre} añadida al botín"
+                                    >
+                                        <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
+                                        <span data-lord-botin-texto>Añadir al botín</span><span class="lordOculto">: <?= e($hamburguesa["nombre"]) ?></span>
+                                    </button>
+                                </div>
                             </div>
                         </article>
                     <?php endforeach; ?>

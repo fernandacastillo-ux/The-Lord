@@ -5,6 +5,8 @@
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <link rel="icon" type="image/svg+xml" href="<?= asset("favicon.svg") ?>" />
+        <link rel="icon" type="image/png" sizes="48x48" href="<?= asset("favicon-48.png") ?>" />
+        <link rel="apple-touch-icon" href="<?= asset("apple-touch-icon.png") ?>" />
         <title>Página no encontrada | THE LORD</title>
         <meta
             name="description"

@@ -4,7 +4,8 @@
 // Variante --detallada: foto a la izquierda y lista de ingredientes en lugar del enlace.
 .artLordBurger {
     position: relative;
-    display: block;
+    display: flex;
+    flex-direction: column;
     background: c.$lordPergaminoClaro;
     color: c.$lordTinta;
     scroll-margin-top: 110px;
@@ -28,19 +29,16 @@
         transform: translateY(-10px) rotate(0.35deg);
     }
 
+    // La foto conserva la proporción de las imágenes de la carta (900 × 720 = 5:4):
+    // se ve completa y centrada. Si la columna es más alta que la foto (tarjeta en
+    // dos columnas), el fondo oscuro la enmarca en lugar de recortarla.
     &__foto {
         position: relative;
-        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         overflow: hidden;
         background: #1a1916;
-
-        @media only screen and (min-width: c.$lordMovil) {
-            height: 320px;
-        }
-
-        @media only screen and (min-width: c.$lordTablet) {
-            height: 360px;
-        }
 
         &::after {
             position: absolute;
@@ -51,15 +49,17 @@
 
         img {
             width: 100%;
-            height: 100%;
+            height: auto;
+            aspect-ratio: 5 / 4;
             object-fit: cover;
+            object-position: center;
             filter: saturate(0.8);
             transition: transform 600ms ease;
         }
     }
 
     &:hover &__foto img {
-        transform: scale(1.04);
+        transform: scale(1.02);
     }
 
     &__indice,
@@ -89,6 +89,7 @@
 
     &__info {
         display: flex;
+        flex: 1;
         flex-direction: column;
         justify-content: center;
         padding: 25px 25px 28px;
@@ -148,19 +149,37 @@
         }
     }
 
+    // Fila con el botón de añadir al botín y, si lo hay, el enlace a la receta.
+    &__acciones {
+        display: flex;
+        margin-top: auto;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 20px;
+        padding-top: 4px;
+    }
+
+    &__ingredientes + &__acciones {
+        margin-top: 22px;
+    }
+
+    // Detallada: foto e información en paralelo solo cuando la tarjeta ocupa todo el
+    // ancho (621–900 px). En la rejilla de dos columnas se apila para que la foto
+    // tenga espacio suficiente y no quede reducida a una franja vertical.
     &--detallada {
-        @media only screen and (min-width: c.$lordMovil) {
+        @media only screen and (min-width: c.$lordMovil) and (max-width: 900px) {
             display: grid;
-            grid-template-columns: 0.9fr 1.1fr;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @media only screen and (min-width: c.$lordTablet) {
+            display: flex;
+            flex-direction: column;
         }
     }
 
-    &--detallada &__foto {
-        min-height: 310px;
-
-        @media only screen and (min-width: c.$lordMovil) {
-            height: 100%;
-            min-height: 390px;
-        }
+    &--detallada &__info {
+        flex: 1;
     }
 }

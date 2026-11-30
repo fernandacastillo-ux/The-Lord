@@ -11,6 +11,20 @@
     </a>
 
     <button
+        class="navLord__botin"
+        type="button"
+        aria-controls="lordBotin-eu"
+        aria-haspopup="dialog"
+        aria-label="Harrapakina ireki"
+        data-lord-botin-abrir
+        data-label-vacio="Harrapakina ireki"
+        data-label-lleno="Harrapakina ireki: {n} eskaeran"
+    >
+        <span class="navLord__cofre" aria-hidden="true"></span>
+        <span class="navLord__contador" aria-hidden="true" data-lord-botin-contador hidden>0</span>
+    </button>
+
+    <button
         class="navLord__toggle"
         type="button"
         aria-controls="navLord-menu-eu"
@@ -48,3 +62,5 @@
         </div>
     </nav>
 </div>
+
+<?php require app_path("includes/eu/botin.php"); ?>
