@@ -9,24 +9,28 @@ $aliados = [
         "nombre" => "Patatas Drakkar",
         "descripcion" => "Corte casero, sal ahumada y salsa de queso",
         "precio" => "4,50",
+        "imagen" => "assets/img/thelord/aliados/patatas.svg",
     ],
     [
         "slug" => "aros",
         "nombre" => "Aros de Odín",
         "descripcion" => "Cebolla crujiente con salsa barbacoa nórdica",
         "precio" => "5,20",
+        "imagen" => "assets/img/thelord/aliados/aros.svg",
     ],
     [
         "slug" => "hidromiel",
         "nombre" => "Hidromiel",
         "descripcion" => "Refresco artesano de miel, limón y jengibre",
         "precio" => "3,80",
+        "imagen" => "assets/img/thelord/aliados/hidromiel.svg",
     ],
     [
         "slug" => "cerveza",
         "nombre" => "Cerveza del Jarl",
         "descripcion" => "Cerveza tostada local, fría como un fiordo",
         "precio" => "3,50",
+        "imagen" => "assets/img/thelord/aliados/cerveza.svg",
     ],
 ];
 ?>
@@ -70,7 +74,7 @@ $aliados = [
                         data-id="extra-<?= e($aliado["slug"]) ?>"
                         data-nombre="<?= e($aliado["nombre"]) ?>"
                         data-precio="<?= e(str_replace(",", ".", $aliado["precio"])) ?>"
-                        data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
+                        data-imagen="<?= asset($aliado["imagen"]) ?>"
                         data-txt-anunciado="Añadido al botín: {nombre}"
                     >
                         <span class="lordBotinAnadir__runa" aria-hidden="true"></span>

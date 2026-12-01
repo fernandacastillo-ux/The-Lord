@@ -90,6 +90,12 @@ function prepararAnadir(boton) {
 
     const nombre = boton.dataset.nombre || id;
     const producto = { id, nombre, precio, imagen: boton.dataset.imagen || "" };
+
+    // Un botín guardado con una imagen anterior adopta la actual del producto.
+    const guardado = obtener().find((item) => item.id === id);
+    if (guardado && producto.imagen && guardado.imagen !== producto.imagen) {
+        actualizar(obtener().map((item) => (item.id === id ? { ...item, imagen: producto.imagen } : item)));
+    }
     // Los textos del selector son los del panel del idioma de la página.
     const txt = document.querySelector("[data-lord-botin]")?.dataset ?? {};
 

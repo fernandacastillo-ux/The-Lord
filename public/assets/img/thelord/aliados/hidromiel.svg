@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="160" viewBox="0 0 200 160" fill="none">
+    <title>Hidromiel</title>
+    <defs>
+        <radialGradient id="brillo" cx="50%" cy="50%" r="60%">
+            <stop offset="0" stop-color="#d8a630" stop-opacity="0.22" />
+            <stop offset="1" stop-color="#d8a630" stop-opacity="0" />
+        </radialGradient>
+    </defs>
+    <rect width="200" height="160" fill="#0b0b0a" />
+    <rect width="200" height="160" fill="url(#brillo)" />
+    <path d="M20 6H194V140L180 154H6V20Z" stroke="#d8a630" stroke-opacity="0.35" stroke-width="1.5" />
+    <g stroke="#d8a630" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M44 50C48 96 92 122 150 112C164 110 168 102 160 98C120 100 88 86 82 48Z" fill="#0b0b0a" stroke-width="3.5" />
+        <ellipse cx="63" cy="49" rx="19" ry="5" fill="#efbd3b" stroke-width="3" />
+        <g stroke-width="2.5">
+            <path d="M50 70 85 63" />
+            <path d="M60 90 102 82" />
+            <path d="M80 106 126 98" />
+        </g>
+        <path d="M60 34C60 28 63 24 63 24S66 28 66 34A3 3 0 0 1 60 34Z" fill="#efbd3b" stroke-width="1.5" />
+        <path d="M74 28C74 24 76 21 76 21S78 24 78 28A2 2 0 0 1 74 28Z" fill="#efbd3b" stroke-width="1.2" />
+        <path d="M30 128H170" stroke-opacity="0.4" stroke-width="2" />
+    </g>
+</svg>

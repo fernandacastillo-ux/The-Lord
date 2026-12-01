@@ -62,5 +62,3 @@
         </div>
     </nav>
 </div>
-
-<?php require app_path("includes/es/botin.php"); ?>

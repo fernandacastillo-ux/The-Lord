@@ -1246,7 +1246,7 @@
                                     data-id="showroom-extra-1"
                                     data-nombre="Lorem ipsum"
                                     data-precio="4.50"
-                                    data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
+                                    data-imagen="<?= asset("assets/img/thelord/aliados/patatas.svg") ?>"
                                     data-txt-anunciado="Añadido al botín: {nombre}"
                                 >
                                     <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
@@ -1268,7 +1268,7 @@
                                     data-id="showroom-extra-2"
                                     data-nombre="Dolor sit"
                                     data-precio="3.50"
-                                    data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
+                                    data-imagen="<?= asset("assets/img/thelord/aliados/cerveza.svg") ?>"
                                     data-txt-anunciado="Añadido al botín: {nombre}"
                                 >
                                     <span class="lordBotinAnadir__runa" aria-hidden="true"></span>

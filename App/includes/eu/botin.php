@@ -1,5 +1,6 @@
 <?php
-// Harrapakinaren panela (saskia). nav.php-k sartzen du, ikuspegi guztietan egon dadin.
+// Harrapakinaren panela (saskia). footer.php-k sartzen du dokumentuaren amaieran, ikuspegi guztietan
+// egon dadin eta bere H2 orriaren H1aren aurretik ager ez dadin.
 // Errenkaden testuak _lordBotin.js-k sortzen ditu data-txt-* atributuetatik: {nombre}, {precio}, {detalle}, {total}.
 ?>
 <dialog

@@ -1,5 +1,6 @@
 <?php
-// Panel del botín (carrito). Lo incluye nav.php para que esté en todas las vistas.
+// Panel del botín (carrito). Lo incluye footer.php, al final del documento, para que esté en todas las
+// vistas sin que su H2 aparezca antes del H1 de la página.
 // Los textos de las filas los genera _lordBotin.js a partir de los data-txt-*: {nombre}, {precio}, {detalle}, {total}.
 ?>
 <dialog

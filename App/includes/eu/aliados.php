@@ -9,24 +9,28 @@ $aliados = [
         "nombre" => "Drakkar patatak",
         "descripcion" => "Etxeko ebaketa, gatz ketua eta gazta-saltsa",
         "precio" => "4,50",
+        "imagen" => "assets/img/thelord/aliados/patatas.svg",
     ],
     [
         "slug" => "aros",
         "nombre" => "Odinen eraztunak",
         "descripcion" => "Tipula kurruskaria barbakoa-saltsa nordikoarekin",
         "precio" => "5,20",
+        "imagen" => "assets/img/thelord/aliados/aros.svg",
     ],
     [
         "slug" => "hidromiel",
         "nombre" => "Eztiardoa",
         "descripcion" => "Ezti, limoi eta jengibrezko freskagarri artisaua",
         "precio" => "3,80",
+        "imagen" => "assets/img/thelord/aliados/hidromiel.svg",
     ],
     [
         "slug" => "cerveza",
         "nombre" => "Jarlen garagardoa",
         "descripcion" => "Tokiko garagardo txigortua, fiordo bat bezain hotza",
         "precio" => "3,50",
+        "imagen" => "assets/img/thelord/aliados/cerveza.svg",
     ],
 ];
 ?>
@@ -70,7 +74,7 @@ $aliados = [
                         data-id="extra-<?= e($aliado["slug"]) ?>"
                         data-nombre="<?= e($aliado["nombre"]) ?>"
                         data-precio="<?= e(str_replace(",", ".", $aliado["precio"])) ?>"
-                        data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
+                        data-imagen="<?= asset($aliado["imagen"]) ?>"
                         data-txt-anunciado="{nombre} harrapakinera gehitu da"
                     >
                         <span class="lordBotinAnadir__runa" aria-hidden="true"></span>

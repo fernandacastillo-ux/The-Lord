@@ -22,3 +22,6 @@
         <p>Madrilen suarekin egina</p>
     </div>
 </footer>
+
+<?php // Panel del botín al final del documento: su H2 no precede al H1 de la página. ?>
+<?php require app_path("includes/eu/botin.php"); ?>
