@@ -279,6 +279,7 @@ Ejemplo de hosting cuyo directorio público se llama `www`:
 | `vendor/` | Mismo padre privado | Generarlo en servidor o en un entorno compatible con él |
 | `.env` de producción | Mismo padre privado | Crear/configurar en el servidor; no sustituirlo por el local |
 | `composer.json` y `composer.lock` | Carpeta privada si se instala en remoto | Permiten instalar exactamente las dependencias bloqueadas |
+| `.htaccess` de la raíz del repositorio | Mismo padre privado (Apache) | Solo si el hosting deja esa carpeta accesible por URL: bloquea `App/`, `vendor/`, `.env` y los archivos de Composer. `App/.htaccess` repite la protección para `App/` |
 | `src/`, `node_modules/`, `scripts/`, `.git/`, `.codex/`, `.agents/`, documentación | No necesarios para servir la web | Permanecen en el repositorio/entorno de trabajo, fuera del document root |
 
 No subir solo el `public/` fuente: le faltan los bundles de producción y el manifest. Tampoco subir toda la raíz del repositorio a la carpeta pública. El servidor debe ejecutar PHP; no basta un hosting de archivos estáticos.

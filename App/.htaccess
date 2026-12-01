@@ -1,0 +1,9 @@
+# Código privado de la aplicación: solo lo carga index.php desde PHP, nunca por URL.
+# Protección adicional por si el hosting deja accesible la carpeta superior.
+<IfModule mod_authz_core.c>
+    Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+</IfModule>

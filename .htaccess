@@ -1,0 +1,23 @@
+# Carpeta privada del proyecto en el servidor (padre de la carpeta pública: www, public_html...).
+# Solo hace falta si el hosting deja esta carpeta accesible por URL. Se sube una vez junto a App/,
+# vendor/ y .env; no forma parte de dist/. La carpeta pública tiene su propio .htaccess con
+# RewriteEngine, por lo que no hereda la regla de reescritura de este archivo.
+
+Options -Indexes
+
+# App/ y vendor/ nunca se sirven directamente: index.php los carga desde PHP.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(App|vendor)(/|$) - [F,L]
+</IfModule>
+
+# Configuración, dependencias y documentación del proyecto.
+<FilesMatch "^(\.env.*|composer\.(json|lock)|package(-lock)?\.json|AGENTS\.md|Readme\.md)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
