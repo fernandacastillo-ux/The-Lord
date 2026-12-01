@@ -5,6 +5,8 @@
     display: grid;
     grid-template-columns: 1fr;
     background: c.$lordCarbonClaro;
+    // Al llegar desde un enlace #aliados, la barra fija no tapa el contenido.
+    scroll-margin-top: 90px;
 
     @media only screen and (min-width: c.$lordTablet) {
         min-height: 700px;

@@ -212,9 +212,21 @@
                         </article>
                     <?php endforeach; ?>
                 </div>
+                <div class="moduloLordAliados">
+                    <span class="moduloLordAliados__runa" aria-hidden="true">ᚠ</span>
+                    <p class="moduloLordAliados__texto">
+                        <strong>Ningún guerrero marcha solo.</strong>
+                        Patatas Drakkar, aros de Odín, hidromiel y cerveza del Jarl te esperan en la carta completa para cerrar tu pedido.
+                    </p>
+                    <a
+                        class="lordBoton moduloLordAliados__enlace"
+                        href="<?= url("/es/hamburguesas") ?>#aliados"
+                        title="Ir a la carta completa con hamburguesas y complementos"
+                    >
+                        Al arsenal completo <span class="lordFlecha" aria-hidden="true"></span>
+                    </a>
+                </div>
             </section>
-
-            <?php $aliadosId = "inicio"; require app_path("includes/es/aliados.php"); ?>
 
             <section class="sectLordParada" id="ruta" aria-labelledby="inicio-parada-es">
                 <p class="sectLordParada__linea" aria-hidden="true"><span></span>Próxima parada<span></span></p>

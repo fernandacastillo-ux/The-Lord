@@ -1205,6 +1205,20 @@
                     </div>
                 </section>
 
+                <p class="showroomLord__rotulo">moduloLordAliados (aviso breve dentro de una sección ya titulada)</p>
+                <div class="sectLordCarta">
+                    <div class="moduloLordAliados">
+                        <span class="moduloLordAliados__runa" aria-hidden="true">ᚠ</span>
+                        <p class="moduloLordAliados__texto">
+                            <strong>Lorem ipsum dolor.</strong>
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.
+                        </p>
+                        <a class="lordBoton moduloLordAliados__enlace" href="#showroom-lord" title="Enlace de ejemplo">
+                            Lorem ipsum <span class="lordFlecha" aria-hidden="true"></span>
+                        </a>
+                    </div>
+                </div>
+
                 <p class="showroomLord__rotulo">sectLordExtras</p>
                 <section class="sectLordExtras" aria-labelledby="sr-extras">
                     <div class="sectLordExtras__visual">

@@ -212,9 +212,21 @@
                         </article>
                     <?php endforeach; ?>
                 </div>
+                <div class="moduloLordAliados">
+                    <span class="moduloLordAliados__runa" aria-hidden="true">ᚠ</span>
+                    <p class="moduloLordAliados__texto">
+                        <strong>Gudaririk ez da bakarrik joaten.</strong>
+                        Drakkar patatak, Odinen eraztunak, eztiardoa eta Jarlen garagardoa karta osoan dituzu zain, zure eskaera osatzeko.
+                    </p>
+                    <a
+                        class="lordBoton moduloLordAliados__enlace"
+                        href="<?= url("/eu/hanburgesak") ?>#aliados"
+                        title="Hanburgesak eta osagarriak dituen karta osora joan"
+                    >
+                        Arsenal osora <span class="lordFlecha" aria-hidden="true"></span>
+                    </a>
+                </div>
             </section>
-
-            <?php $aliadosId = "inicio"; require app_path("includes/eu/aliados.php"); ?>
 
             <section class="sectLordParada" id="ruta" aria-labelledby="inicio-parada-eu">
                 <p class="sectLordParada__linea" aria-hidden="true"><span></span>Hurrengo geldialdia<span></span></p>

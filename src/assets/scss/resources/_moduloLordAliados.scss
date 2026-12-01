@@ -1,0 +1,56 @@
+@use "config" as c;
+
+// Aviso breve de los complementos (aliados) con enlace a la carta completa.
+// Módulo menor: vive dentro de una sección ya titulada y no introduce encabezado propio.
+.moduloLordAliados {
+    position: relative;
+    display: flex;
+    margin-top: 22px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    overflow: hidden;
+    padding: 28px 24px;
+    background:
+        radial-gradient(circle at 0 50%, rgba(216, 166, 48, 0.14), transparent 40%),
+        c.$lordTinta;
+    color: c.$lordHueso;
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+
+    @media only screen and (min-width: c.$lordMovil) {
+        flex-direction: row;
+        align-items: center;
+        gap: 28px;
+        padding: 30px 36px;
+    }
+
+    &__runa {
+        flex-shrink: 0;
+        color: c.$lordOro;
+        font-family: c.$lordFuenteTitulos;
+        font-size: 56px;
+        line-height: 1;
+    }
+
+    &__texto {
+        flex: 1;
+        max-width: 640px;
+        color: c.$lordApagado;
+        font-size: 14px;
+        line-height: 1.65;
+
+        strong {
+            display: block;
+            margin-bottom: 6px;
+            color: c.$lordOro;
+            font-family: c.$lordFuenteTitulos;
+            font-size: 14px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+    }
+
+    &__enlace {
+        flex-shrink: 0;
+    }
+}
