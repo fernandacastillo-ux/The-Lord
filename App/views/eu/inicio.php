@@ -194,11 +194,10 @@
                                         data-nombre="<?= e($hamburguesa["nombre"]) ?>"
                                         data-precio="<?= e(str_replace(",", ".", $hamburguesa["precio"])) ?>"
                                         data-imagen="<?= asset($hamburguesa["imagen"]) ?>"
-                                        data-txt-anadido="Harrapakinean!"
                                         data-txt-anunciado="{nombre} harrapakinera gehitu da"
                                     >
                                         <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                        <span data-lord-botin-texto>Harrapakinera gehitu</span><span class="lordOculto">: <?= e($hamburguesa["nombre"]) ?></span>
+                                        <span>Harrapakinera gehitu</span><span class="lordOculto">: <?= e($hamburguesa["nombre"]) ?></span>
                                     </button>
                                     <a
                                         class="lordEnlace"
@@ -215,122 +214,7 @@
                 </div>
             </section>
 
-            <section class="sectLordExtras" aria-labelledby="inicio-extras-eu">
-                <div class="sectLordExtras__visual">
-                    <img
-                        class="sectLordExtras__fondo"
-                        src="<?= asset("assets/img/thelord/extras.webp") ?>"
-                        width="1100"
-                        height="1100"
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                    />
-                    <span class="sectLordExtras__runa" aria-hidden="true">ᚠ</span>
-                    <p class="sectLordExtras__lema">Gudaririk ez da<br />bakarrik joaten</p>
-                </div>
-                <div class="sectLordExtras__contenido">
-                    <p class="lordEyebrow">Lagundu zure konkista</p>
-                    <h2 class="lordTitulo" id="inicio-extras-eu">Oturuntzaren <em>aliatuak</em></h2>
-                    <p class="sectLordExtras__intro">
-                        Zure borrokarako osagarri ezin hobea. Patata kurruskariak eta edari hotz-hotza.
-                    </p>
-                    <div class="sectLordExtras__lista">
-                        <article class="sectLordExtras__item" aria-labelledby="inicio-extra-patatas-eu">
-                            <span class="sectLordExtras__numero" aria-hidden="true">01</span>
-                            <div>
-                                <h3 id="inicio-extra-patatas-eu">Drakkar patatak</h3>
-                                <p class="sectLordExtras__descripcion">Etxeko ebaketa, gatz ketua eta gazta-saltsa</p>
-                            </div>
-                            <p class="sectLordExtras__precio">4,50 €</p>
-                            <button
-                                class="lordBotinAnadir lordBotinAnadir--compacto"
-                                type="button"
-                                title="Harrapakinera gehitu"
-                                data-lord-botin-anadir
-                                data-id="extra-patatas"
-                                data-nombre="Drakkar patatak"
-                                data-precio="4.50"
-                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
-                                data-txt-anadido="Harrapakinean!"
-                                data-txt-anunciado="{nombre} harrapakinera gehitu da"
-                            >
-                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                <span class="lordOculto"><span data-lord-botin-texto>Harrapakinera gehitu</span>: Drakkar patatak</span>
-                            </button>
-                        </article>
-                        <article class="sectLordExtras__item" aria-labelledby="inicio-extra-aros-eu">
-                            <span class="sectLordExtras__numero" aria-hidden="true">02</span>
-                            <div>
-                                <h3 id="inicio-extra-aros-eu">Odinen eraztunak</h3>
-                                <p class="sectLordExtras__descripcion">Tipula kurruskaria barbakoa-saltsa nordikoarekin</p>
-                            </div>
-                            <p class="sectLordExtras__precio">5,20 €</p>
-                            <button
-                                class="lordBotinAnadir lordBotinAnadir--compacto"
-                                type="button"
-                                title="Harrapakinera gehitu"
-                                data-lord-botin-anadir
-                                data-id="extra-aros"
-                                data-nombre="Odinen eraztunak"
-                                data-precio="5.20"
-                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
-                                data-txt-anadido="Harrapakinean!"
-                                data-txt-anunciado="{nombre} harrapakinera gehitu da"
-                            >
-                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                <span class="lordOculto"><span data-lord-botin-texto>Harrapakinera gehitu</span>: Odinen eraztunak</span>
-                            </button>
-                        </article>
-                        <article class="sectLordExtras__item" aria-labelledby="inicio-extra-hidromiel-eu">
-                            <span class="sectLordExtras__numero" aria-hidden="true">03</span>
-                            <div>
-                                <h3 id="inicio-extra-hidromiel-eu">Eztiardoa</h3>
-                                <p class="sectLordExtras__descripcion">Ezti, limoi eta jengibrezko freskagarri artisaua</p>
-                            </div>
-                            <p class="sectLordExtras__precio">3,80 €</p>
-                            <button
-                                class="lordBotinAnadir lordBotinAnadir--compacto"
-                                type="button"
-                                title="Harrapakinera gehitu"
-                                data-lord-botin-anadir
-                                data-id="extra-hidromiel"
-                                data-nombre="Eztiardoa"
-                                data-precio="3.80"
-                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
-                                data-txt-anadido="Harrapakinean!"
-                                data-txt-anunciado="{nombre} harrapakinera gehitu da"
-                            >
-                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                <span class="lordOculto"><span data-lord-botin-texto>Harrapakinera gehitu</span>: Eztiardoa</span>
-                            </button>
-                        </article>
-                        <article class="sectLordExtras__item" aria-labelledby="inicio-extra-cerveza-eu">
-                            <span class="sectLordExtras__numero" aria-hidden="true">04</span>
-                            <div>
-                                <h3 id="inicio-extra-cerveza-eu">Jarlen garagardoa</h3>
-                                <p class="sectLordExtras__descripcion">Tokiko garagardo txigortua, fiordo bat bezain hotza</p>
-                            </div>
-                            <p class="sectLordExtras__precio">3,50 €</p>
-                            <button
-                                class="lordBotinAnadir lordBotinAnadir--compacto"
-                                type="button"
-                                title="Harrapakinera gehitu"
-                                data-lord-botin-anadir
-                                data-id="extra-cerveza"
-                                data-nombre="Jarlen garagardoa"
-                                data-precio="3.50"
-                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
-                                data-txt-anadido="Harrapakinean!"
-                                data-txt-anunciado="{nombre} harrapakinera gehitu da"
-                            >
-                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                <span class="lordOculto"><span data-lord-botin-texto>Harrapakinera gehitu</span>: Jarlen garagardoa</span>
-                            </button>
-                        </article>
-                    </div>
-                </div>
-            </section>
+            <?php $aliadosId = "inicio"; require app_path("includes/eu/aliados.php"); ?>
 
             <section class="sectLordParada" id="ruta" aria-labelledby="inicio-parada-eu">
                 <p class="sectLordParada__linea" aria-hidden="true"><span></span>Hurrengo geldialdia<span></span></p>

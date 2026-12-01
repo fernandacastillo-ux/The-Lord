@@ -9,9 +9,9 @@
     data-lord-botin
     data-locale="es-ES"
     data-txt-unidad="{precio} / unidad"
-    data-txt-cantidad="Cantidad de {nombre}"
-    data-txt-sumar="Añadir otra {nombre}"
-    data-txt-restar="Quitar una {nombre}"
+    data-txt-cantidad="Unidades de {nombre} en el botín"
+    data-txt-sumar="Sumar una unidad de {nombre}"
+    data-txt-restar="Quitar una unidad de {nombre}"
     data-txt-retirar="Retirar {nombre} del botín"
     data-txt-vaciado="El botín se ha vaciado"
     data-txt-pedido="Quiero encargar: {detalle}. Total: {total}"

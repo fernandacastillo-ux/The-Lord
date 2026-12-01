@@ -181,11 +181,10 @@
                                         data-nombre="<?= e($hamburguesa["nombre"]) ?>"
                                         data-precio="<?= e(str_replace(",", ".", $hamburguesa["precio"])) ?>"
                                         data-imagen="<?= asset($hamburguesa["imagen"]) ?>"
-                                        data-txt-anadido="Harrapakinean!"
                                         data-txt-anunciado="{nombre} harrapakinera gehitu da"
                                     >
                                         <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                        <span data-lord-botin-texto>Harrapakinera gehitu</span><span class="lordOculto">: <?= e($hamburguesa["nombre"]) ?></span>
+                                        <span>Harrapakinera gehitu</span><span class="lordOculto">: <?= e($hamburguesa["nombre"]) ?></span>
                                     </button>
                                 </div>
                             </div>
@@ -193,6 +192,8 @@
                     <?php endforeach; ?>
                 </div>
             </section>
+
+            <?php $aliadosId = "carta"; require app_path("includes/eu/aliados.php"); ?>
 
             <section class="sectLordPasos" aria-labelledby="metodo-titulo-eu">
                 <div class="sectLordPasos__intro">

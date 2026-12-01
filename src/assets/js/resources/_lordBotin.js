@@ -1,5 +1,6 @@
 // Botín (carrito) de THE LORD.
-// - [data-lord-botin-anadir]: botón de cada hamburguesa. Lleva data-id, data-nombre, data-precio y data-imagen.
+// - [data-lord-botin-anadir]: botón de cada producto. Lleva data-id, data-nombre, data-precio y data-imagen.
+//   Genera a su lado un selector − n + (.lordBotinCantidad) que lo sustituye mientras hay unidades.
 // - [data-lord-botin-abrir]: botón del nav que abre el panel y muestra el número de unidades.
 // - [data-lord-botin]: <dialog> con la lista, el total y las acciones. Sus textos llegan en data-txt-*.
 // - [data-lord-botin-mensaje]: textarea de contacto que se rellena con el pedido al llegar con ?pedido=botin.
@@ -60,44 +61,81 @@ function anunciar(texto) {
     }, 60);
 }
 
+// Suma o resta unidades de un producto. Si no estaba en el botín y se suma, se crea con
+// los datos de `nuevo`; al llegar a 0 desaparece.
+function cambiarCantidad(id, delta, nuevo) {
+    const items = obtener().map((item) => ({ ...item }));
+    const existente = items.find((item) => item.id === id);
+
+    if (existente) {
+        existente.cantidad += delta;
+    } else if (delta > 0 && nuevo) {
+        items.push({ ...nuevo, cantidad: delta });
+    }
+
+    actualizar(items.filter((item) => item.cantidad > 0));
+}
+
+const cantidadDe = (items, id) => items.find((item) => item.id === id)?.cantidad ?? 0;
+
+// Cada botón "Añadir al botín" genera a su lado un selector − n +. Mientras el producto está
+// en el botín se muestra el selector; al volver a 0 reaparece el botón.
 function prepararAnadir(boton) {
     if (boton.dataset.lordBotinReady) return;
+
+    const id = boton.dataset.id;
+    const precio = Number.parseFloat(boton.dataset.precio);
+    if (!id || !Number.isFinite(precio)) return;
     boton.dataset.lordBotinReady = "true";
 
-    const texto = boton.querySelector("[data-lord-botin-texto]");
-    const original = texto?.textContent ?? "";
-    let temporizador;
+    const nombre = boton.dataset.nombre || id;
+    const producto = { id, nombre, precio, imagen: boton.dataset.imagen || "" };
+    // Los textos del selector son los del panel del idioma de la página.
+    const txt = document.querySelector("[data-lord-botin]")?.dataset ?? {};
+
+    const selector = crear("div", "lordBotinCantidad");
+    if (boton.classList.contains("lordBotinAnadir--compacto")) selector.classList.add("lordBotinCantidad--compacto");
+    selector.setAttribute("role", "group");
+    selector.setAttribute("aria-label", plantilla(txt.txtCantidad, { nombre }));
+    selector.hidden = true;
+
+    const paso = (texto, etiqueta, delta) => {
+        const control = crear("button", "lordBotinCantidad__paso", texto);
+        control.type = "button";
+        control.setAttribute("aria-label", plantilla(etiqueta, { nombre }));
+        control.addEventListener("click", () => cambiarCantidad(id, delta, producto));
+        return control;
+    };
+
+    const restar = paso("−", txt.txtRestar, -1);
+    const numero = crear("span", "lordBotinCantidad__numero", "0");
+    numero.setAttribute("aria-live", "polite");
+    const sumar = paso("+", txt.txtSumar, 1);
+    selector.append(restar, numero, sumar);
+    boton.after(selector);
+
+    const pintar = (items) => {
+        const cantidad = cantidadDe(items, id);
+        const focoEnBoton = document.activeElement === boton;
+        const focoEnSelector = selector.contains(document.activeElement);
+
+        boton.hidden = cantidad > 0;
+        selector.hidden = cantidad === 0;
+        numero.textContent = String(cantidad);
+
+        // El foco no se pierde al cambiar de control: pasa al "+" o vuelve al botón.
+        if (focoEnBoton && cantidad > 0) sumar.focus();
+        if (focoEnSelector && cantidad === 0) boton.focus();
+    };
+
+    pintar(obtener());
+    document.addEventListener(EVENTO, (evento) => pintar(evento.detail));
+    selector.addEventListener("animationend", () => selector.classList.remove("is-latido"));
 
     boton.addEventListener("click", () => {
-        const id = boton.dataset.id;
-        const precio = Number.parseFloat(boton.dataset.precio);
-        if (!id || !Number.isFinite(precio)) return;
-
-        const items = obtener().map((item) => ({ ...item }));
-        const existente = items.find((item) => item.id === id);
-
-        if (existente) {
-            existente.cantidad += 1;
-        } else {
-            items.push({
-                id,
-                nombre: boton.dataset.nombre || id,
-                precio,
-                imagen: boton.dataset.imagen || "",
-                cantidad: 1,
-            });
-        }
-
-        actualizar(items);
-        anunciar(plantilla(boton.dataset.txtAnunciado, { nombre: boton.dataset.nombre || id }));
-
-        boton.classList.add("is-anadido");
-        if (texto) texto.textContent = boton.dataset.txtAnadido || original;
-        window.clearTimeout(temporizador);
-        temporizador = window.setTimeout(() => {
-            boton.classList.remove("is-anadido");
-            if (texto) texto.textContent = original;
-        }, 1600);
+        cambiarCantidad(id, 1, producto);
+        anunciar(plantilla(boton.dataset.txtAnunciado, { nombre }));
+        selector.classList.add("is-latido");
     });
 }
 
@@ -237,16 +275,8 @@ function prepararPanel(panel) {
         if (!control) return;
 
         const { id, accion } = control.dataset;
-        const items = obtener()
-            .map((item) => {
-                if (item.id !== id) return { ...item };
-                if (accion === "retirar") return null;
-                const cantidad = item.cantidad + (accion === "sumar" ? 1 : -1);
-                return cantidad > 0 ? { ...item, cantidad } : null;
-            })
-            .filter(Boolean);
-
-        actualizar(items);
+        const delta = { sumar: 1, restar: -1, retirar: -cantidadDe(obtener(), id) }[accion] ?? 0;
+        if (delta) cambiarCantidad(id, delta);
     });
 
     vaciar?.addEventListener("click", () => {

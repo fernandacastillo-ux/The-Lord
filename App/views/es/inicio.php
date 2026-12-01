@@ -194,11 +194,10 @@
                                         data-nombre="<?= e($hamburguesa["nombre"]) ?>"
                                         data-precio="<?= e(str_replace(",", ".", $hamburguesa["precio"])) ?>"
                                         data-imagen="<?= asset($hamburguesa["imagen"]) ?>"
-                                        data-txt-anadido="¡Al botín!"
                                         data-txt-anunciado="{nombre} añadida al botín"
                                     >
                                         <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                        <span data-lord-botin-texto>Añadir al botín</span><span class="lordOculto">: <?= e($hamburguesa["nombre"]) ?></span>
+                                        <span>Añadir al botín</span><span class="lordOculto">: <?= e($hamburguesa["nombre"]) ?></span>
                                     </button>
                                     <a
                                         class="lordEnlace"
@@ -215,122 +214,7 @@
                 </div>
             </section>
 
-            <section class="sectLordExtras" aria-labelledby="inicio-extras-es">
-                <div class="sectLordExtras__visual">
-                    <img
-                        class="sectLordExtras__fondo"
-                        src="<?= asset("assets/img/thelord/extras.webp") ?>"
-                        width="1100"
-                        height="1100"
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                    />
-                    <span class="sectLordExtras__runa" aria-hidden="true">ᚠ</span>
-                    <p class="sectLordExtras__lema">Ningún guerrero<br />marcha solo</p>
-                </div>
-                <div class="sectLordExtras__contenido">
-                    <p class="lordEyebrow">Acompaña tu conquista</p>
-                    <h2 class="lordTitulo" id="inicio-extras-es">Aliados del <em>festín</em></h2>
-                    <p class="sectLordExtras__intro">
-                        El complemento perfecto para tu batalla. Patatas crujientes y bebida bien fría.
-                    </p>
-                    <div class="sectLordExtras__lista">
-                        <article class="sectLordExtras__item" aria-labelledby="inicio-extra-patatas-es">
-                            <span class="sectLordExtras__numero" aria-hidden="true">01</span>
-                            <div>
-                                <h3 id="inicio-extra-patatas-es">Patatas Drakkar</h3>
-                                <p class="sectLordExtras__descripcion">Corte casero, sal ahumada y salsa de queso</p>
-                            </div>
-                            <p class="sectLordExtras__precio">4,50 €</p>
-                            <button
-                                class="lordBotinAnadir lordBotinAnadir--compacto"
-                                type="button"
-                                title="Añadir al botín"
-                                data-lord-botin-anadir
-                                data-id="extra-patatas"
-                                data-nombre="Patatas Drakkar"
-                                data-precio="4.50"
-                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
-                                data-txt-anadido="¡Al botín!"
-                                data-txt-anunciado="Añadido al botín: {nombre}"
-                            >
-                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                <span class="lordOculto"><span data-lord-botin-texto>Añadir al botín</span>: Patatas Drakkar</span>
-                            </button>
-                        </article>
-                        <article class="sectLordExtras__item" aria-labelledby="inicio-extra-aros-es">
-                            <span class="sectLordExtras__numero" aria-hidden="true">02</span>
-                            <div>
-                                <h3 id="inicio-extra-aros-es">Aros de Odín</h3>
-                                <p class="sectLordExtras__descripcion">Cebolla crujiente con salsa barbacoa nórdica</p>
-                            </div>
-                            <p class="sectLordExtras__precio">5,20 €</p>
-                            <button
-                                class="lordBotinAnadir lordBotinAnadir--compacto"
-                                type="button"
-                                title="Añadir al botín"
-                                data-lord-botin-anadir
-                                data-id="extra-aros"
-                                data-nombre="Aros de Odín"
-                                data-precio="5.20"
-                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
-                                data-txt-anadido="¡Al botín!"
-                                data-txt-anunciado="Añadido al botín: {nombre}"
-                            >
-                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                <span class="lordOculto"><span data-lord-botin-texto>Añadir al botín</span>: Aros de Odín</span>
-                            </button>
-                        </article>
-                        <article class="sectLordExtras__item" aria-labelledby="inicio-extra-hidromiel-es">
-                            <span class="sectLordExtras__numero" aria-hidden="true">03</span>
-                            <div>
-                                <h3 id="inicio-extra-hidromiel-es">Hidromiel</h3>
-                                <p class="sectLordExtras__descripcion">Refresco artesano de miel, limón y jengibre</p>
-                            </div>
-                            <p class="sectLordExtras__precio">3,80 €</p>
-                            <button
-                                class="lordBotinAnadir lordBotinAnadir--compacto"
-                                type="button"
-                                title="Añadir al botín"
-                                data-lord-botin-anadir
-                                data-id="extra-hidromiel"
-                                data-nombre="Hidromiel"
-                                data-precio="3.80"
-                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
-                                data-txt-anadido="¡Al botín!"
-                                data-txt-anunciado="Añadido al botín: {nombre}"
-                            >
-                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                <span class="lordOculto"><span data-lord-botin-texto>Añadir al botín</span>: Hidromiel</span>
-                            </button>
-                        </article>
-                        <article class="sectLordExtras__item" aria-labelledby="inicio-extra-cerveza-es">
-                            <span class="sectLordExtras__numero" aria-hidden="true">04</span>
-                            <div>
-                                <h3 id="inicio-extra-cerveza-es">Cerveza del Jarl</h3>
-                                <p class="sectLordExtras__descripcion">Cerveza tostada local, fría como un fiordo</p>
-                            </div>
-                            <p class="sectLordExtras__precio">3,50 €</p>
-                            <button
-                                class="lordBotinAnadir lordBotinAnadir--compacto"
-                                type="button"
-                                title="Añadir al botín"
-                                data-lord-botin-anadir
-                                data-id="extra-cerveza"
-                                data-nombre="Cerveza del Jarl"
-                                data-precio="3.50"
-                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
-                                data-txt-anadido="¡Al botín!"
-                                data-txt-anunciado="Añadido al botín: {nombre}"
-                            >
-                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                <span class="lordOculto"><span data-lord-botin-texto>Añadir al botín</span>: Cerveza del Jarl</span>
-                            </button>
-                        </article>
-                    </div>
-                </div>
-            </section>
+            <?php $aliadosId = "inicio"; require app_path("includes/es/aliados.php"); ?>
 
             <section class="sectLordParada" id="ruta" aria-labelledby="inicio-parada-es">
                 <p class="sectLordParada__linea" aria-hidden="true"><span></span>Próxima parada<span></span></p>

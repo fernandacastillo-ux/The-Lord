@@ -1,7 +1,8 @@
 @use "config" as c;
 
 // Botín (carrito) de THE LORD.
-// - .lordBotinAnadir: botón de cada hamburguesa, con esquinas talladas como una placa de hierro.
+// - .lordBotinAnadir: botón de cada producto, con esquinas talladas como una placa de hierro.
+// - .lordBotinCantidad: selector − n + que genera el JS y sustituye al botón mientras hay unidades.
 // - .lordBotin: panel lateral (<dialog>) con la lista, el total y las acciones.
 // El botón del nav que lo abre forma parte de navLord (.navLord__botin).
 
@@ -18,7 +19,6 @@ $placa: polygon(
 
 // Rombo rúnico con una cruz: "sumar al botín".
 $runaSumar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10 1.5 18.5 10 10 18.5 1.5 10 10 1.5Z' stroke='black' stroke-width='1.6'/%3E%3Cpath d='M10 6v8M6 10h8' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
-$runaHecho: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M10 1.5 18.5 10 10 18.5 1.5 10 10 1.5Z' stroke='black' stroke-width='1.6'/%3E%3Cpath d='m6.5 10 2.4 2.4 4.6-4.8' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
 $aspa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='m5 5 10 10M15 5 5 15' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
 
 // Como navLord, neutraliza los estilos de etiqueta de _config.scss también fuera de .lord (showroom).
@@ -103,18 +103,8 @@ $aspa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
         outline-offset: 3px;
     }
 
-    &.is-anadido {
-        background: c.$lordOro;
-        color: c.$lordTinta;
-
-        &::before {
-            border-color: rgba(11, 11, 10, 0.35);
-        }
-    }
-
-    &.is-anadido &__runa {
-        mask-image: $runaHecho;
-        transform: none;
+    &[hidden] {
+        display: none;
     }
 
     // Compacto: solo la runa, para filas con poco espacio sobre fondo oscuro (extras).
@@ -140,6 +130,100 @@ $aspa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
     &--compacto &__runa {
         width: 18px;
         height: 18px;
+    }
+}
+
+// Selector − n + que sustituye al botón mientras el producto está en el botín.
+// Misma placa tallada; el número en Cinzel, como los precios.
+.lordBotinCantidad {
+    position: relative;
+    display: inline-flex;
+    align-items: stretch;
+    background: c.$lordTinta;
+    color: c.$lordOro;
+    clip-path: $placa;
+
+    &::before {
+        position: absolute;
+        inset: 3px;
+        border: 1px solid rgba(216, 166, 48, 0.35);
+        clip-path: $placa;
+        content: "";
+        pointer-events: none;
+    }
+
+    &[hidden] {
+        display: none;
+    }
+
+    &.is-latido {
+        animation: lordBotinLatido 420ms cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+
+    &__paso {
+        position: relative;
+        z-index: 1;
+        width: 44px;
+        min-height: 44px;
+        border: 0;
+        background: none;
+        color: inherit;
+        font-family: c.$lordFuenteTextos;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1;
+        cursor: pointer;
+        transition:
+            background 180ms ease,
+            color 180ms ease;
+
+        &:hover {
+            background: c.$lordOro;
+            color: c.$lordTinta;
+        }
+
+        &:focus-visible {
+            outline: 2px solid c.$lordOro;
+            outline-offset: -4px;
+        }
+    }
+
+    &__numero {
+        display: grid;
+        min-width: 40px;
+        place-items: center;
+        border-inline: 1px solid rgba(216, 166, 48, 0.25);
+        color: c.$lordHueso;
+        font-family: c.$lordFuenteTitulos;
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+    // Compacto: para las filas de extras, misma altura que el botón de la runa.
+    &--compacto {
+        flex-shrink: 0;
+        background: rgba(216, 166, 48, 0.1);
+
+        &::before {
+            border-color: rgba(216, 166, 48, 0.5);
+        }
+    }
+
+    &--compacto &__paso {
+        width: 30px;
+        min-height: 42px;
+        font-size: 16px;
+    }
+
+    &--compacto &__numero {
+        min-width: 28px;
+        font-size: 15px;
+    }
+}
+
+@keyframes lordBotinLatido {
+    45% {
+        transform: scale(1.08);
     }
 }
 

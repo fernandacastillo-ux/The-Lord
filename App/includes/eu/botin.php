@@ -9,9 +9,9 @@
     data-lord-botin
     data-locale="eu-ES"
     data-txt-unidad="{precio} / unitatea"
-    data-txt-cantidad="{nombre}: kopurua"
-    data-txt-sumar="Beste {nombre} bat gehitu"
-    data-txt-restar="{nombre} bat kendu"
+    data-txt-cantidad="{nombre}: harrapakineko unitateak"
+    data-txt-sumar="{nombre}: unitate bat gehitu"
+    data-txt-restar="{nombre}: unitate bat kendu"
     data-txt-retirar="{nombre} harrapakinetik kendu"
     data-txt-vaciado="Harrapakina hustu da"
     data-txt-pedido="Hau eskatu nahi dut: {detalle}. Guztira: {total}"

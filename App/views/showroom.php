@@ -1148,9 +1148,9 @@
                                 </div>
                                 <p class="artLordBurger__descripcion">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                                 <div class="artLordBurger__acciones">
-                                    <button class="lordBotinAnadir" type="button" data-lord-botin-anadir data-id="showroom-lorem" data-nombre="Lorem" data-precio="9.90" data-imagen="<?= asset("assets/img/thelord/ragnarok.webp") ?>" data-txt-anadido="¡Al botín!" data-txt-anunciado="{nombre} añadida al botín">
+                                    <button class="lordBotinAnadir" type="button" data-lord-botin-anadir data-id="showroom-lorem" data-nombre="Lorem" data-precio="9.90" data-imagen="<?= asset("assets/img/thelord/ragnarok.webp") ?>" data-txt-anunciado="{nombre} añadida al botín">
                                         <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                        <span data-lord-botin-texto>Añadir al botín</span><span class="lordOculto">: Lorem</span>
+                                        <span>Añadir al botín</span><span class="lordOculto">: Lorem</span>
                                     </button>
                                     <a class="lordEnlace" href="#showroom-lord" title="Enlace de ejemplo">Enlace <span class="lordFlecha" aria-hidden="true"></span></a>
                                 </div>
@@ -1169,9 +1169,9 @@
                                 </div>
                                 <p class="artLordBurger__descripcion">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
                                 <div class="artLordBurger__acciones">
-                                    <button class="lordBotinAnadir" type="button" data-lord-botin-anadir data-id="showroom-ipsum" data-nombre="Ipsum" data-precio="9.90" data-imagen="<?= asset("assets/img/thelord/berserker.webp") ?>" data-txt-anadido="¡Al botín!" data-txt-anunciado="{nombre} añadida al botín">
+                                    <button class="lordBotinAnadir" type="button" data-lord-botin-anadir data-id="showroom-ipsum" data-nombre="Ipsum" data-precio="9.90" data-imagen="<?= asset("assets/img/thelord/berserker.webp") ?>" data-txt-anunciado="{nombre} añadida al botín">
                                         <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                        <span data-lord-botin-texto>Añadir al botín</span><span class="lordOculto">: Ipsum</span>
+                                        <span>Añadir al botín</span><span class="lordOculto">: Ipsum</span>
                                     </button>
                                     <a class="lordEnlace" href="#showroom-lord" title="Enlace de ejemplo">Enlace <span class="lordFlecha" aria-hidden="true"></span></a>
                                 </div>
@@ -1195,9 +1195,9 @@
                                     <li>Dolor</li>
                                 </ul>
                                 <div class="artLordBurger__acciones">
-                                    <button class="lordBotinAnadir" type="button" data-lord-botin-anadir data-id="showroom-dolor" data-nombre="Dolor" data-precio="9.90" data-imagen="<?= asset("assets/img/thelord/freya.webp") ?>" data-txt-anadido="¡Al botín!" data-txt-anunciado="{nombre} añadida al botín">
+                                    <button class="lordBotinAnadir" type="button" data-lord-botin-anadir data-id="showroom-dolor" data-nombre="Dolor" data-precio="9.90" data-imagen="<?= asset("assets/img/thelord/freya.webp") ?>" data-txt-anunciado="{nombre} añadida al botín">
                                         <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                        <span data-lord-botin-texto>Añadir al botín</span><span class="lordOculto">: Dolor</span>
+                                        <span>Añadir al botín</span><span class="lordOculto">: Dolor</span>
                                     </button>
                                 </div>
                             </div>
@@ -1233,11 +1233,10 @@
                                     data-nombre="Lorem ipsum"
                                     data-precio="4.50"
                                     data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
-                                    data-txt-anadido="¡Al botín!"
                                     data-txt-anunciado="Añadido al botín: {nombre}"
                                 >
                                     <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                    <span class="lordOculto"><span data-lord-botin-texto>Añadir al botín</span>: Lorem ipsum</span>
+                                    <span class="lordOculto"><span>Añadir al botín</span>: Lorem ipsum</span>
                                 </button>
                             </article>
                             <article class="sectLordExtras__item" aria-labelledby="sr-extra-2">
@@ -1256,11 +1255,10 @@
                                     data-nombre="Dolor sit"
                                     data-precio="3.50"
                                     data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
-                                    data-txt-anadido="¡Al botín!"
                                     data-txt-anunciado="Añadido al botín: {nombre}"
                                 >
                                     <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
-                                    <span class="lordOculto"><span data-lord-botin-texto>Añadir al botín</span>: Dolor sit</span>
+                                    <span class="lordOculto"><span>Añadir al botín</span>: Dolor sit</span>
                                 </button>
                             </article>
                         </div>
