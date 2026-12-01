@@ -243,6 +243,21 @@
                                 <p class="sectLordExtras__descripcion">Etxeko ebaketa, gatz ketua eta gazta-saltsa</p>
                             </div>
                             <p class="sectLordExtras__precio">4,50 €</p>
+                            <button
+                                class="lordBotinAnadir lordBotinAnadir--compacto"
+                                type="button"
+                                title="Harrapakinera gehitu"
+                                data-lord-botin-anadir
+                                data-id="extra-patatas"
+                                data-nombre="Drakkar patatak"
+                                data-precio="4.50"
+                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
+                                data-txt-anadido="Harrapakinean!"
+                                data-txt-anunciado="{nombre} harrapakinera gehitu da"
+                            >
+                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
+                                <span class="lordOculto"><span data-lord-botin-texto>Harrapakinera gehitu</span>: Drakkar patatak</span>
+                            </button>
                         </article>
                         <article class="sectLordExtras__item" aria-labelledby="inicio-extra-aros-eu">
                             <span class="sectLordExtras__numero" aria-hidden="true">02</span>
@@ -251,6 +266,21 @@
                                 <p class="sectLordExtras__descripcion">Tipula kurruskaria barbakoa-saltsa nordikoarekin</p>
                             </div>
                             <p class="sectLordExtras__precio">5,20 €</p>
+                            <button
+                                class="lordBotinAnadir lordBotinAnadir--compacto"
+                                type="button"
+                                title="Harrapakinera gehitu"
+                                data-lord-botin-anadir
+                                data-id="extra-aros"
+                                data-nombre="Odinen eraztunak"
+                                data-precio="5.20"
+                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
+                                data-txt-anadido="Harrapakinean!"
+                                data-txt-anunciado="{nombre} harrapakinera gehitu da"
+                            >
+                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
+                                <span class="lordOculto"><span data-lord-botin-texto>Harrapakinera gehitu</span>: Odinen eraztunak</span>
+                            </button>
                         </article>
                         <article class="sectLordExtras__item" aria-labelledby="inicio-extra-hidromiel-eu">
                             <span class="sectLordExtras__numero" aria-hidden="true">03</span>
@@ -259,6 +289,21 @@
                                 <p class="sectLordExtras__descripcion">Ezti, limoi eta jengibrezko freskagarri artisaua</p>
                             </div>
                             <p class="sectLordExtras__precio">3,80 €</p>
+                            <button
+                                class="lordBotinAnadir lordBotinAnadir--compacto"
+                                type="button"
+                                title="Harrapakinera gehitu"
+                                data-lord-botin-anadir
+                                data-id="extra-hidromiel"
+                                data-nombre="Eztiardoa"
+                                data-precio="3.80"
+                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
+                                data-txt-anadido="Harrapakinean!"
+                                data-txt-anunciado="{nombre} harrapakinera gehitu da"
+                            >
+                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
+                                <span class="lordOculto"><span data-lord-botin-texto>Harrapakinera gehitu</span>: Eztiardoa</span>
+                            </button>
                         </article>
                         <article class="sectLordExtras__item" aria-labelledby="inicio-extra-cerveza-eu">
                             <span class="sectLordExtras__numero" aria-hidden="true">04</span>
@@ -267,6 +312,21 @@
                                 <p class="sectLordExtras__descripcion">Tokiko garagardo txigortua, fiordo bat bezain hotza</p>
                             </div>
                             <p class="sectLordExtras__precio">3,50 €</p>
+                            <button
+                                class="lordBotinAnadir lordBotinAnadir--compacto"
+                                type="button"
+                                title="Harrapakinera gehitu"
+                                data-lord-botin-anadir
+                                data-id="extra-cerveza"
+                                data-nombre="Jarlen garagardoa"
+                                data-precio="3.50"
+                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
+                                data-txt-anadido="Harrapakinean!"
+                                data-txt-anunciado="{nombre} harrapakinera gehitu da"
+                            >
+                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
+                                <span class="lordOculto"><span data-lord-botin-texto>Harrapakinera gehitu</span>: Jarlen garagardoa</span>
+                            </button>
                         </article>
                     </div>
                 </div>

@@ -1224,6 +1224,21 @@
                                     <p class="sectLordExtras__descripcion">Dolor sit amet consectetur</p>
                                 </div>
                                 <p class="sectLordExtras__precio">4,50 €</p>
+                                <button
+                                    class="lordBotinAnadir lordBotinAnadir--compacto"
+                                    type="button"
+                                    title="Añadir al botín"
+                                    data-lord-botin-anadir
+                                    data-id="showroom-extra-1"
+                                    data-nombre="Lorem ipsum"
+                                    data-precio="4.50"
+                                    data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
+                                    data-txt-anadido="¡Al botín!"
+                                    data-txt-anunciado="Añadido al botín: {nombre}"
+                                >
+                                    <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
+                                    <span class="lordOculto"><span data-lord-botin-texto>Añadir al botín</span>: Lorem ipsum</span>
+                                </button>
                             </article>
                             <article class="sectLordExtras__item" aria-labelledby="sr-extra-2">
                                 <span class="sectLordExtras__numero" aria-hidden="true">02</span>
@@ -1232,6 +1247,21 @@
                                     <p class="sectLordExtras__descripcion">Lorem ipsum dolor sit amet</p>
                                 </div>
                                 <p class="sectLordExtras__precio">3,50 €</p>
+                                <button
+                                    class="lordBotinAnadir lordBotinAnadir--compacto"
+                                    type="button"
+                                    title="Añadir al botín"
+                                    data-lord-botin-anadir
+                                    data-id="showroom-extra-2"
+                                    data-nombre="Dolor sit"
+                                    data-precio="3.50"
+                                    data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
+                                    data-txt-anadido="¡Al botín!"
+                                    data-txt-anunciado="Añadido al botín: {nombre}"
+                                >
+                                    <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
+                                    <span class="lordOculto"><span data-lord-botin-texto>Añadir al botín</span>: Dolor sit</span>
+                                </button>
                             </article>
                         </div>
                     </div>

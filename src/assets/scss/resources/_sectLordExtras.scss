@@ -89,9 +89,10 @@
         border-top: 1px solid c.$lordLinea;
     }
 
+    // Número | nombre y descripción | precio | botón de añadir al botín (si lo hay).
     &__item {
         display: grid;
-        grid-template-columns: 30px 1fr auto;
+        grid-template-columns: 30px 1fr auto auto;
         align-items: center;
         gap: 10px;
         border-bottom: 1px solid c.$lordLinea;
@@ -101,7 +102,7 @@
             padding 180ms ease;
 
         @media only screen and (min-width: c.$lordMovil) {
-            grid-template-columns: 42px 1fr auto;
+            grid-template-columns: 42px 1fr auto auto;
             gap: 15px;
         }
 

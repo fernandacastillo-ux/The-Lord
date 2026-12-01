@@ -243,6 +243,21 @@
                                 <p class="sectLordExtras__descripcion">Corte casero, sal ahumada y salsa de queso</p>
                             </div>
                             <p class="sectLordExtras__precio">4,50 €</p>
+                            <button
+                                class="lordBotinAnadir lordBotinAnadir--compacto"
+                                type="button"
+                                title="Añadir al botín"
+                                data-lord-botin-anadir
+                                data-id="extra-patatas"
+                                data-nombre="Patatas Drakkar"
+                                data-precio="4.50"
+                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
+                                data-txt-anadido="¡Al botín!"
+                                data-txt-anunciado="Añadido al botín: {nombre}"
+                            >
+                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
+                                <span class="lordOculto"><span data-lord-botin-texto>Añadir al botín</span>: Patatas Drakkar</span>
+                            </button>
                         </article>
                         <article class="sectLordExtras__item" aria-labelledby="inicio-extra-aros-es">
                             <span class="sectLordExtras__numero" aria-hidden="true">02</span>
@@ -251,6 +266,21 @@
                                 <p class="sectLordExtras__descripcion">Cebolla crujiente con salsa barbacoa nórdica</p>
                             </div>
                             <p class="sectLordExtras__precio">5,20 €</p>
+                            <button
+                                class="lordBotinAnadir lordBotinAnadir--compacto"
+                                type="button"
+                                title="Añadir al botín"
+                                data-lord-botin-anadir
+                                data-id="extra-aros"
+                                data-nombre="Aros de Odín"
+                                data-precio="5.20"
+                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
+                                data-txt-anadido="¡Al botín!"
+                                data-txt-anunciado="Añadido al botín: {nombre}"
+                            >
+                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
+                                <span class="lordOculto"><span data-lord-botin-texto>Añadir al botín</span>: Aros de Odín</span>
+                            </button>
                         </article>
                         <article class="sectLordExtras__item" aria-labelledby="inicio-extra-hidromiel-es">
                             <span class="sectLordExtras__numero" aria-hidden="true">03</span>
@@ -259,6 +289,21 @@
                                 <p class="sectLordExtras__descripcion">Refresco artesano de miel, limón y jengibre</p>
                             </div>
                             <p class="sectLordExtras__precio">3,80 €</p>
+                            <button
+                                class="lordBotinAnadir lordBotinAnadir--compacto"
+                                type="button"
+                                title="Añadir al botín"
+                                data-lord-botin-anadir
+                                data-id="extra-hidromiel"
+                                data-nombre="Hidromiel"
+                                data-precio="3.80"
+                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
+                                data-txt-anadido="¡Al botín!"
+                                data-txt-anunciado="Añadido al botín: {nombre}"
+                            >
+                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
+                                <span class="lordOculto"><span data-lord-botin-texto>Añadir al botín</span>: Hidromiel</span>
+                            </button>
                         </article>
                         <article class="sectLordExtras__item" aria-labelledby="inicio-extra-cerveza-es">
                             <span class="sectLordExtras__numero" aria-hidden="true">04</span>
@@ -267,6 +312,21 @@
                                 <p class="sectLordExtras__descripcion">Cerveza tostada local, fría como un fiordo</p>
                             </div>
                             <p class="sectLordExtras__precio">3,50 €</p>
+                            <button
+                                class="lordBotinAnadir lordBotinAnadir--compacto"
+                                type="button"
+                                title="Añadir al botín"
+                                data-lord-botin-anadir
+                                data-id="extra-cerveza"
+                                data-nombre="Cerveza del Jarl"
+                                data-precio="3.50"
+                                data-imagen="<?= asset("assets/img/thelord/extras.webp") ?>"
+                                data-txt-anadido="¡Al botín!"
+                                data-txt-anunciado="Añadido al botín: {nombre}"
+                            >
+                                <span class="lordBotinAnadir__runa" aria-hidden="true"></span>
+                                <span class="lordOculto"><span data-lord-botin-texto>Añadir al botín</span>: Cerveza del Jarl</span>
+                            </button>
                         </article>
                     </div>
                 </div>
