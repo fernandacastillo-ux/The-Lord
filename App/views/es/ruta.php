@@ -78,7 +78,7 @@
                 <div class="sectLordCalendario__lista">
                     <article class="sectLordCalendario__fecha" aria-labelledby="parada-motores-es">
                         <span class="sectLordCalendario__numero" aria-hidden="true">01</span>
-                        <strong>17—19 oct</strong>
+                        <strong>04—06 dic</strong>
                         <div class="sectLordCalendario__datos">
                             <h3 id="parada-motores-es">Mercado de Motores</h3>
                             <p>Madrid</p>
@@ -87,7 +87,7 @@
                     </article>
                     <article class="sectLordCalendario__fecha" aria-labelledby="parada-medieval-es">
                         <span class="sectLordCalendario__numero" aria-hidden="true">02</span>
-                        <strong>25—26 oct</strong>
+                        <strong>19—20 dic</strong>
                         <div class="sectLordCalendario__datos">
                             <h3 id="parada-medieval-es">Mercado Medieval</h3>
                             <p>Alcalá de Henares</p>
@@ -96,7 +96,7 @@
                     </article>
                     <article class="sectLordCalendario__fecha" aria-labelledby="parada-callejera-es">
                         <span class="sectLordCalendario__numero" aria-hidden="true">03</span>
-                        <strong>08—09 nov</strong>
+                        <strong>09—10 ene</strong>
                         <div class="sectLordCalendario__datos">
                             <h3 id="parada-callejera-es">Feria de Cocina Callejera</h3>
                             <p>Toledo</p>

@@ -70,7 +70,7 @@
             box-shadow 250ms ease;
 
         @media only screen and (min-width: c.$lordMovil) {
-            grid-template-columns: 155px 1fr;
+            grid-template-columns: 200px 1fr;
         }
 
         &:hover {
@@ -106,6 +106,7 @@
 
         strong {
             font-family: c.$lordFuenteTitulos;
+            white-space: nowrap;
             font-size: 25px;
 
             @media only screen and (min-width: c.$lordMovil) {

@@ -78,7 +78,7 @@
                 <div class="sectLordCalendario__lista">
                     <article class="sectLordCalendario__fecha" aria-labelledby="parada-motores-eu">
                         <span class="sectLordCalendario__numero" aria-hidden="true">01</span>
-                        <strong>Urr. 17—19</strong>
+                        <strong>Abe. 04—06</strong>
                         <div class="sectLordCalendario__datos">
                             <h3 id="parada-motores-eu">Mercado de Motores</h3>
                             <p>Madril</p>
@@ -87,7 +87,7 @@
                     </article>
                     <article class="sectLordCalendario__fecha" aria-labelledby="parada-medieval-eu">
                         <span class="sectLordCalendario__numero" aria-hidden="true">02</span>
-                        <strong>Urr. 25—26</strong>
+                        <strong>Abe. 19—20</strong>
                         <div class="sectLordCalendario__datos">
                             <h3 id="parada-medieval-eu">Erdi Aroko Merkatua</h3>
                             <p>Alcalá de Henares</p>
@@ -96,7 +96,7 @@
                     </article>
                     <article class="sectLordCalendario__fecha" aria-labelledby="parada-callejera-eu">
                         <span class="sectLordCalendario__numero" aria-hidden="true">03</span>
-                        <strong>Aza. 08—09</strong>
+                        <strong>Urt. 09—10</strong>
                         <div class="sectLordCalendario__datos">
                             <h3 id="parada-callejera-eu">Kale-sukaldaritzaren Azoka</h3>
                             <p>Toledo</p>

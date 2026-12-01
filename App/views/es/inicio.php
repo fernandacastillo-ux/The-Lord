@@ -239,8 +239,8 @@
                     <article class="sectLordParada__tarjeta" aria-labelledby="inicio-destino-es">
                         <p class="sectLordParada__fecha">
                             <span>Vie — Dom</span>
-                            <strong>17—19</strong>
-                            <small>Octubre</small>
+                            <strong>04—06</strong>
+                            <small>Diciembre</small>
                         </p>
                         <div class="sectLordParada__info">
                             <p class="sectLordParada__etiqueta">Próximo destino</p>

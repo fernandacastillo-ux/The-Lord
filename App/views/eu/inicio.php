@@ -239,8 +239,8 @@
                     <article class="sectLordParada__tarjeta" aria-labelledby="inicio-destino-eu">
                         <p class="sectLordParada__fecha">
                             <span>Ost — Iga</span>
-                            <strong>17—19</strong>
-                            <small>Urria</small>
+                            <strong>04—06</strong>
+                            <small>Abendua</small>
                         </p>
                         <div class="sectLordParada__info">
                             <p class="sectLordParada__etiqueta">Hurrengo helmuga</p>
