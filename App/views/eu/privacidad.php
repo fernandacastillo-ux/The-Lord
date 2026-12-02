@@ -15,7 +15,7 @@
             name="description"
             content="Nola tratatzen dituen THE LORDek harremanetarako formularioan bidaltzen dituzun datuak: arduraduna, helburua, oinarri juridikoa, kontserbazioa eta zure DBEO eskubideak."
         />
-        <meta name="robots" content="noindex, follow" />
+        <meta name="robots" content="index, follow" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link

@@ -15,7 +15,7 @@
             name="description"
             content="Aviso legal de THE LORD: datos del titular de la web, condiciones de uso, propiedad intelectual, responsabilidad y legislación aplicable al sitio del foodtruck."
         />
-        <meta name="robots" content="noindex, follow" />
+        <meta name="robots" content="index, follow" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link

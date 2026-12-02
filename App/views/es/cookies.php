@@ -15,7 +15,7 @@
             name="description"
             content="Qué cookies y servicios de terceros utiliza la web de THE LORD, para qué sirven y cómo aceptar, rechazar o cambiar tus preferencias en cualquier momento."
         />
-        <meta name="robots" content="noindex, follow" />
+        <meta name="robots" content="index, follow" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
@@ -77,12 +77,17 @@
                                     <td>Servicio de terceros</td>
                                     <td>Cargar las tipografías de la web. Google puede recibir tu dirección IP.</td>
                                 </tr>
+                                <tr>
+                                    <td>Google Analytics (cookies <code>_ga</code> y <code>_ga_*</code>, duración 2 años)</td>
+                                    <td>Analítica, de terceros. Solo con tu consentimiento</td>
+                                    <td>Medir de forma estadística cuántas personas visitan la web, qué páginas consultan y cómo llegan a ella, para mejorarla. Google puede recibir tu dirección IP.</td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
                     <p>
-                        Esta web no utiliza cookies publicitarias. Si en el futuro se incorporan cookies analíticas o de
-                        otro tipo, se añadirán a esta tabla y solo se activarán con tu permiso.
+                        Esta web no utiliza cookies publicitarias. Las cookies analíticas de Google Analytics solo se
+                        activan si las aceptas en el aviso de cookies; si las rechazas, no se instalan.
                     </p>
                 </article>
             </section>

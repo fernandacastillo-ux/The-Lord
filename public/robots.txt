@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
 
-# Base de formación: permitir indexación y configurar sitemap al publicar.
+Sitemap: https://alm-area.com/wl/fernanda/pfinal/www/sitemap.xml

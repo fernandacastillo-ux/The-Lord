@@ -15,7 +15,7 @@
             name="description"
             content="Cómo trata THE LORD los datos que envías por el formulario de contacto: responsable, finalidad, base legal, conservación y cómo ejercer tus derechos RGPD."
         />
-        <meta name="robots" content="noindex, follow" />
+        <meta name="robots" content="index, follow" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link

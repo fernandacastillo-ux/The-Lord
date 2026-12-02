@@ -15,7 +15,7 @@
             name="description"
             content="THE LORDen lege-oharra: webgunearen titularraren datuak, erabilera-baldintzak, jabetza intelektuala, erantzukizuna eta foodtruckaren webguneari aplikatzen zaion legeria."
         />
-        <meta name="robots" content="noindex, follow" />
+        <meta name="robots" content="index, follow" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link

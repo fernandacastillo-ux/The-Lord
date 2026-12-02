@@ -34,6 +34,35 @@
             content="Sutan landutako hanburgesa artisauak, estetika bikingoko foodtruck batean. Ezagutu karta, Madrilgo gure hurrengo geldialdia eta nola kontratatu gaitzakezun."
         />
         <meta name="twitter:image" content="<?= e(app_url("assets/img/thelord/hero-1.webp")) ?>" />
+        <script type="application/ld+json">
+            <?= json_encode([
+                "@context" => "https://schema.org",
+                "@graph" => [
+                    [
+                        "@type" => "FoodEstablishment",
+                        "@id" => app_url("/es") . "#negocio",
+                        "name" => "THE LORD",
+                        "description" => "Eskuz egindako hanburgesa erreak eskaintzen dituen estetika bikingoko foodtrucka Madrilen.",
+                        "url" => app_url("/eu"),
+                        "image" => app_url("assets/img/thelord/hero-1.webp"),
+                        "logo" => app_url("favicon-48.png"),
+                        "telephone" => "+34612034567",
+                        "email" => "hola@thelord.es",
+                        "servesCuisine" => "Hanburgesak",
+                        "areaServed" => ["@type" => "City", "name" => "Madrid"],
+                        "hasMenu" => app_url("/eu/hanburgesak"),
+                    ],
+                    [
+                        "@type" => "WebSite",
+                        "@id" => app_url("/es") . "#web",
+                        "name" => "THE LORD",
+                        "url" => app_url("/eu"),
+                        "inLanguage" => "eu",
+                        "publisher" => ["@id" => app_url("/es") . "#negocio"],
+                    ],
+                ],
+            ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?>
+        </script>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link

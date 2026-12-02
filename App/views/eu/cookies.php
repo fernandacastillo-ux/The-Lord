@@ -15,7 +15,7 @@
             name="description"
             content="THE LORDen webguneak zer cookie eta hirugarrenen zerbitzu erabiltzen dituen, zertarako diren eta nola onartu, baztertu edo zure hobespenak edozein unetan aldatu."
         />
-        <meta name="robots" content="noindex, follow" />
+        <meta name="robots" content="index, follow" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
@@ -77,13 +77,17 @@
                                     <td>Hirugarrenen zerbitzua</td>
                                     <td>Webguneko letra-tipoak kargatzea. Googlek zure IP helbidea jaso dezake.</td>
                                 </tr>
+                                <tr>
+                                    <td>Google Analytics (<code>_ga</code> eta <code>_ga_*</code> cookiak, 2 urteko iraupena)</td>
+                                    <td>Analitikoa, hirugarrenena. Zure baimenarekin bakarrik</td>
+                                    <td>Webgunea zenbat pertsonak bisitatzen duten, zein orri kontsultatzen dituzten eta nola iristen diren estatistikoki neurtzea, hobetzeko. Googlek zure IP helbidea jaso dezake.</td>
+                                </tr>
                             </tbody>
                         </table>
                     </div>
                     <p>
-                        Webgune honek ez du publizitate-cookierik erabiltzen. Etorkizunean cookie analitikoak edo
-                        bestelakoak gehitzen badira, taula honetan jasoko dira eta zure baimenarekin bakarrik aktibatuko
-                        dira.
+                        Webgune honek ez du publizitate-cookierik erabiltzen. Google Analyticsen cookie analitikoak
+                        cookien abisuan onartzen badituzu bakarrik aktibatzen dira; baztertzen badituzu, ez dira instalatzen.
                     </p>
                 </article>
             </section>

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    "langs" => ["es", "eu", "en"],
+    "langs" => ["es", "eu"],
     "lang_default" => env("LANG_DEFAULT", "es"),
     "global_routes" => [
         "/showroom" => ["view" => "showroom.php", "resources" => "src/assets/js/showroom.js"],
